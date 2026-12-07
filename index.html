@@ -4,24 +4,27 @@
   <meta charset="utf-8">
   <link rel="stylesheet" href="https://cdn.shopify.com/oxygen-v2/45167/41063/86456/2584282/assets/tailwind-wX2uvJ37.css">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-  <title>EuaShow Special Live - Easter Edition</title>
+  <title>EuaShow Special Live - Christmas Edition</title>
 
-  <meta name="theme-color" content="rgba(255, 228, 196, 1)">
+  <meta name="theme-color" content="rgba(11, 61, 44, 1)">
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&display=swap" />
 
+<script src="https://cdn.jsdelivr.net/npm/hls.js@1.5.17/dist/hls.min.js"></script>
 <style>
-/* ========== EASTER THEME STYLES ========== */
+/* ========== CHRISTMAS THEME STYLES ========== */
 .fixed-header,
 .fixed-footer {
   padding: 20px 30px !important;
   font-size: 1.4rem;
+  color: #fff;
 }
 
 .store-text {
   font-size: 1.6rem;
   font-weight: 700;
+  text-shadow: 2px 2px 4px rgba(0,0,0,0.4);
 }
 
 header img {
@@ -29,36 +32,31 @@ header img {
   height: 50px;
 }
 
-/* Easter egg falling animation */
-.easter-egg {
+/* Falling snow / Christmas items */
+.xmas-flake {
   position: fixed;
   top: -50px;
-  font-size: 2em;
   pointer-events: none;
-  animation: fall-egg linear infinite;
-  filter: drop-shadow(2px 2px 4px rgba(0,0,0,0.3));
+  z-index: 5;
+  animation: fall-flake linear infinite;
+  filter: drop-shadow(1px 1px 3px rgba(0,0,0,0.3));
 }
 
-@keyframes fall-egg {
-  0% { 
-    transform: translateY(0) rotate(0deg); 
-    opacity: 1; 
-  }
-  100% { 
-    transform: translateY(110vh) rotate(360deg); 
-    opacity: 0.5; 
-  }
+@keyframes fall-flake {
+  0%   { transform: translateY(0) translateX(0) rotate(0deg); opacity: 1; }
+  50%  { transform: translateY(55vh) translateX(25px) rotate(180deg); }
+  100% { transform: translateY(110vh) translateX(-15px) rotate(360deg); opacity: 0.5; }
 }
 
-/* Easter bunny decoration */
-.easter-bunny {
+/* Santa decoration */
+.xmas-santa {
   position: fixed;
   bottom: 20px;
   left: 20px;
   font-size: 80px;
   z-index: 9999;
   animation: hop 2s ease-in-out infinite;
-  filter: drop-shadow(0 4px 8px rgba(0,0,0,0.2));
+  filter: drop-shadow(0 4px 8px rgba(0,0,0,0.3));
 }
 
 @keyframes hop {
@@ -66,28 +64,28 @@ header img {
   50% { transform: translateY(-20px); }
 }
 
-/* Flowers decoration */
-.easter-flowers {
+/* Tree + gifts decoration */
+.xmas-tree {
   position: fixed;
   bottom: 20px;
   right: 20px;
   font-size: 60px;
   z-index: 9999;
-  animation: bloom 3s ease-in-out infinite;
+  animation: twinkle 2s ease-in-out infinite;
 }
 
-@keyframes bloom {
-  0%, 100% { transform: scale(1); }
-  50% { transform: scale(1.1); }
+@keyframes twinkle {
+  0%, 100% { transform: scale(1); filter: drop-shadow(0 0 6px #FFD700); }
+  50% { transform: scale(1.1); filter: drop-shadow(0 0 18px #FF4040); }
 }
 
-/* ========== EASTER COLOR SCHEME ========== */
+/* ========== CHRISTMAS COLOR SCHEME ========== */
 .ds-body {
-  background: linear-gradient(135deg, #FFE5B4, #FFD700, #98FB98, #87CEEB);
+  background: linear-gradient(135deg, #0B3D2C, #165B33, #8B0000, #0B3D2C);
   background-size: 400% 400%;
   animation: gradient-shift 15s ease infinite;
   min-height: 100vh;
-  color: #333;
+  color: #fff;
   font-family: 'Orbitron', sans-serif;
 }
 
@@ -103,7 +101,9 @@ header img {
 }
 
 .ds-gradient {
-  background: linear-gradient(135deg, #FF69B4 0%, #FFD700 50%, #98FB98 100%);
+  background: linear-gradient(135deg, #C41E3A 0%, #8B0000 40%, #165B33 100%);
+  border-top: 3px solid #FFD700;
+  border-bottom: 3px solid #FFD700;
 }
 
 .fixed-header {
@@ -123,9 +123,9 @@ header img {
 }
 
 .grey-gradient {
-  background: linear-gradient(135deg, rgba(255, 255, 255, 0.9), rgba(255, 240, 245, 0.85));
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.92), rgba(255, 235, 235, 0.88));
   backdrop-filter: blur(10px);
-  border: 3px solid #FFD700;
+  border: 4px solid #FFD700;
 }
 
 .container {
@@ -154,17 +154,18 @@ header img {
 .mt-4 { margin-top: 1rem; }
 .rounded { border-radius: 0.25rem; }
 .rounded-xl { border-radius: 0.75rem; }
-.shadow-lg { box-shadow: 0 10px 15px -3px rgba(255,215,0,0.3), 0 4px 6px -2px rgba(255,105,180,0.2); }
+.shadow-lg { box-shadow: 0 10px 25px -3px rgba(255,215,0,0.45), 0 4px 6px -2px rgba(196,30,58,0.4); }
 .text-center { text-align: center; }
 .text-lg { font-size: 1.125rem; line-height: 1.75rem; }
+footer a { color: #fff; text-decoration: none; }
 
-/* ========== EASTER HbbTV RED BUTTON (now EASTER EGG BUTTON) ========== */
+/* ========== HbbTV RED BUTTON (Christmas gift button) ========== */
 .hbbtv-red-button {
   position: fixed;
   top: 100px;
   right: 30px;
   z-index: 10000;
-  background: linear-gradient(135deg, #FF69B4, #FFD700);
+  background: linear-gradient(135deg, #C41E3A, #165B33);
   color: white;
   padding: 12px 24px;
   border-radius: 20px;
@@ -172,21 +173,21 @@ header img {
   font-size: 1.2rem;
   font-weight: 700;
   cursor: pointer;
-  border: 3px solid #FF1493;
-  box-shadow: 0 4px 15px rgba(255, 105, 180, 0.5);
+  border: 3px solid #FFD700;
+  box-shadow: 0 4px 15px rgba(196, 30, 58, 0.6);
   transition: transform 0.2s, box-shadow 0.2s;
 }
 
 .hbbtv-red-button:hover {
-  transform: scale(1.05) rotate(5deg);
-  box-shadow: 0 6px 20px rgba(255, 215, 0, 0.7);
+  transform: scale(1.05) rotate(-5deg);
+  box-shadow: 0 6px 20px rgba(255, 215, 0, 0.8);
 }
 
 .hbbtv-red-button:active {
   transform: scale(0.98);
 }
 
-/* Easter overlay menu */
+/* Christmas overlay menu */
 .hbbtv-overlay {
   display: none;
   position: fixed;
@@ -194,7 +195,7 @@ header img {
   left: 0;
   width: 100vw;
   height: 100vh;
-  background: rgba(255, 240, 245, 0.95);
+  background: rgba(11, 61, 44, 0.93);
   z-index: 10001;
   justify-content: center;
   align-items: center;
@@ -207,20 +208,20 @@ header img {
 }
 
 .hbbtv-menu {
-  background: linear-gradient(135deg, #FFF0F5, #FFE4E1);
+  background: linear-gradient(135deg, #FFF8F0, #FFE4E1);
   border: 4px solid #FFD700;
   border-radius: 30px;
   padding: 40px 60px;
-  box-shadow: 0 10px 40px rgba(255, 105, 180, 0.4);
+  box-shadow: 0 10px 40px rgba(196, 30, 58, 0.5);
 }
 
 .hbbtv-title {
   font-family: 'Orbitron', sans-serif;
   font-size: 2.5rem;
-  color: #FF1493;
+  color: #C41E3A;
   text-align: center;
   margin-bottom: 30px;
-  text-shadow: 2px 2px 4px rgba(255, 215, 0, 0.5);
+  text-shadow: 2px 2px 4px rgba(255, 215, 0, 0.6);
 }
 
 .hbbtv-options {
@@ -230,55 +231,244 @@ header img {
 }
 
 .hbbtv-option {
-  background: linear-gradient(135deg, #FFB6C1, #FFD700);
-  color: #333;
+  background: linear-gradient(135deg, #C41E3A, #8B0000);
+  color: #fff;
   padding: 30px 40px;
   border-radius: 20px;
   font-family: 'Orbitron', sans-serif;
   font-size: 1.4rem;
   font-weight: 700;
   cursor: pointer;
-  border: 3px solid #FF69B4;
+  border: 3px solid #FFD700;
   transition: all 0.3s;
   text-align: center;
 }
 
+.hbbtv-option:nth-child(2),
+.hbbtv-option:nth-child(3) {
+  background: linear-gradient(135deg, #165B33, #0B3D2C);
+}
+
 .hbbtv-option:hover {
-  background: linear-gradient(135deg, #FF69B4, #FFD700);
-  transform: translateY(-5px) rotate(2deg);
-  box-shadow: 0 8px 20px rgba(255, 105, 180, 0.6);
+  background: linear-gradient(135deg, #FFD700, #FFA500);
+  color: #333;
+  transform: translateY(-5px) rotate(-2deg);
+  box-shadow: 0 8px 20px rgba(255, 215, 0, 0.7);
 }
 
 .hbbtv-option:active {
   transform: translateY(0);
+}
+
+/* ========== UNMUTE BUTTON ========== */
+.unmute-btn {
+  position: absolute;
+  left: 50%;
+  bottom: 40px;
+  transform: translateX(-50%);
+  z-index: 20;
+  font-family: 'Orbitron', sans-serif;
+  font-size: 1.1rem;
+  font-weight: 700;
+  padding: 12px 26px;
+  border-radius: 30px;
+  border: 3px solid #FFD700;
+  color: #fff;
+  background: linear-gradient(135deg, #C41E3A, #8B0000);
+  box-shadow: 0 4px 18px rgba(0,0,0,0.5);
+  cursor: pointer;
+  animation: pulse-btn 1.4s ease-in-out infinite;
+}
+.unmute-btn:focus { outline: none; box-shadow: 0 0 18px #FFD700; }
+@keyframes pulse-btn {
+  0%, 100% { transform: translateX(-50%) scale(1); }
+  50% { transform: translateX(-50%) scale(1.07); }
+}
+
+/* ========== SETTINGS POPUP ========== */
+.settings-overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(11, 61, 44, 0.93);
+  z-index: 10002;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+}
+.settings-overlay.active { display: flex; }
+
+.settings-modal {
+  width: 100%;
+  max-width: 560px;
+  max-height: 90vh;
+  overflow-y: auto;
+  background: linear-gradient(135deg, #FFF8F0, #FFE4E1);
+  border: 4px solid #FFD700;
+  border-radius: 30px;
+  padding: 30px 40px;
+  box-shadow: 0 10px 40px rgba(196, 30, 58, 0.5);
+  color: #333;
+  position: relative;
+}
+.settings-title {
+  font-size: 2rem;
+  color: #C41E3A;
+  text-align: center;
+  margin-bottom: 24px;
+  text-shadow: 2px 2px 4px rgba(255, 215, 0, 0.6);
+}
+.settings-close {
+  position: absolute;
+  top: 14px;
+  right: 18px;
+  background: none;
+  border: none;
+  font-size: 1.6rem;
+  cursor: pointer;
+  color: #C41E3A;
+  font-family: inherit;
+}
+.settings-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 14px 0;
+  border-bottom: 2px dashed rgba(196, 30, 58, 0.25);
+  font-weight: 700;
+  font-size: 1.05rem;
+}
+.settings-row select {
+  font-family: 'Orbitron', sans-serif;
+  font-size: 1rem;
+  padding: 8px 12px;
+  border-radius: 12px;
+  border: 3px solid #165B33;
+  background: #fff;
+  color: #333;
+}
+.settings-switch {
+  width: 64px;
+  height: 34px;
+  border-radius: 20px;
+  border: 3px solid #165B33;
+  background: #ccc;
+  position: relative;
+  cursor: pointer;
+  transition: background 0.2s;
+  flex-shrink: 0;
+}
+.settings-switch::after {
+  content: "";
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.4);
+  transition: transform 0.2s;
+}
+.settings-switch.on { background: #165B33; }
+.settings-switch.on::after { transform: translateX(30px); }
+.settings-actions {
+  display: flex;
+  gap: 16px;
+  justify-content: center;
+  margin-top: 26px;
+}
+.settings-btn {
+  font-family: 'Orbitron', sans-serif;
+  font-size: 1.1rem;
+  font-weight: 700;
+  padding: 12px 28px;
+  border-radius: 18px;
+  border: 3px solid #FFD700;
+  color: #fff;
+  cursor: pointer;
+  background: linear-gradient(135deg, #C41E3A, #8B0000);
+  transition: transform 0.2s;
+}
+.settings-btn.secondary { background: linear-gradient(135deg, #165B33, #0B3D2C); }
+.settings-btn:hover, .settings-btn:focus { transform: scale(1.06); outline: none; box-shadow: 0 0 16px #FFD700; }
+.settings-saved {
+  text-align: center;
+  margin-top: 14px;
+  min-height: 1.4em;
+  color: #165B33;
+  font-weight: 700;
 }
 </style>
 </head>
 
 <body class="ds-body">
 
-<!-- EASTER EGGS CONTAINER -->
-<div id="eggs-container"></div>
+<!-- FALLING SNOW CONTAINER -->
+<div id="flakes-container"></div>
 
-<!-- EASTER BUNNY -->
-<div class="easter-bunny">🐰</div>
+<!-- SANTA -->
+<div class="xmas-santa">🎅</div>
 
-<!-- EASTER FLOWERS -->
-<div class="easter-flowers">🌷🌸🌺</div>
+<!-- TREE + GIFTS -->
+<div class="xmas-tree">🎄🎁⛄</div>
 
-<!-- ========== EASTER EGG BUTTON ========== -->
-<button class="hbbtv-red-button" id="red-button">🥚 IHB TV</button>
+<!-- ========== CHRISTMAS GIFT BUTTON ========== -->
+<button class="hbbtv-red-button" id="red-button">🎁 IHB TV</button>
 
-<!-- ========== EASTER OVERLAY MENU ========== -->
+<!-- ========== CHRISTMAS OVERLAY MENU ========== -->
 <div class="hbbtv-overlay" id="hbbtv-overlay">
   <div class="hbbtv-menu">
-    <div class="hbbtv-title">🐣 IHB TV Easter Menu 🌷</div>
+    <div class="hbbtv-title" data-i18n="menuTitle">🎄 IHB TV Christmas Menu ⭐</div>
     <div class="hbbtv-options">
-      <div class="hbbtv-option" data-action="live-tv">📡 Live TV</div>
-      <div class="hbbtv-option" data-action="local-news">📰 Local News</div>
-      <div class="hbbtv-option" data-action="catch-up">⏮️ Catch-Up TV</div>
-      <div class="hbbtv-option" data-action="settings">⚙️ Settings</div>
+      <div class="hbbtv-option" data-action="live-tv" data-i18n="live">📡 Live TV</div>
+      <div class="hbbtv-option" data-action="local-news" data-i18n="news">📰 Local News</div>
+      <div class="hbbtv-option" data-action="catch-up" data-i18n="catchup">⏮️ Catch-Up TV</div>
+      <div class="hbbtv-option" data-action="settings" data-i18n="settings">⚙️ Settings</div>
     </div>
+  </div>
+</div>
+
+<!-- ========== SETTINGS POPUP ========== -->
+<div class="settings-overlay" id="settings-overlay" role="dialog" aria-modal="true" aria-labelledby="settings-title">
+  <div class="settings-modal">
+    <button class="settings-close" id="settings-close" aria-label="Close">✕</button>
+    <div class="settings-title" id="settings-title" data-i18n="sTitle">⚙️ Christmas Settings 🎄</div>
+
+    <div class="settings-row">
+      <label for="set-quality" data-i18n="quality">🎬 Video Quality</label>
+      <select id="set-quality">
+        <option value="auto" data-i18n="auto">Auto</option>
+        <option value="1080p">1080p</option>
+        <option value="720p">720p</option>
+        <option value="480p">480p</option>
+      </select>
+    </div>
+
+    <div class="settings-row">
+      <span data-i18n="subs">💬 Subtitles</span>
+      <div class="settings-switch" id="set-subtitles" role="switch" aria-checked="false" tabindex="0"></div>
+    </div>
+
+    <div class="settings-row">
+      <label for="set-language" data-i18n="lang">🌍 Language</label>
+      <select id="set-language">
+        <option value="en">English</option>
+        <option value="el">Ελληνικά</option>
+      </select>
+    </div>
+
+    <div class="settings-row">
+      <span data-i18n="snow">❄️ Snow &amp; Decorations</span>
+      <div class="settings-switch on" id="set-snow" role="switch" aria-checked="true" tabindex="0"></div>
+    </div>
+
+    <div class="settings-actions">
+      <button class="settings-btn" id="settings-save" data-i18n="save">🎁 Save</button>
+      <button class="settings-btn secondary" id="settings-reset" data-i18n="reset">↺ Reset</button>
+    </div>
+    <div class="settings-saved" id="settings-saved"></div>
   </div>
 </div>
 
@@ -286,14 +476,16 @@ header img {
 <header class="fixed-header ds-title ds-gradient flex items-center justify-between">
   <div class="flex items-center gap-4">
     <img src="nano-logo2.png" class="header-logo" />
-    <span class="store-text">🐣 EuaShow Easter Special Live 🌷</span>
+    <span class="store-text" data-i18n="title">🎄 EuaShow Christmas Special Live 🎅</span>
   </div>
 </header>
 
 <!-- MAIN -->
 <main class="container ds-body visible flex flex-col items-center justify-center pt-40 pb-32">
-  <div class="w-full max-w-xl p-4 grey-gradient rounded-xl shadow-lg">
-    <iframe id="player" src="https://unprayerful-attractively-shanna.ngrok-free.dev/live" class="w-full mt-4 rounded" style="aspect-ratio: 16/9; border: none;" allow="autoplay; fullscreen; picture-in-picture; microphone; camera" allowfullscreen></iframe>
+  <div class="w-full max-w-xl p-4 grey-gradient rounded-xl shadow-lg" style="position: relative;">
+    <iframe id="player" class="w-full mt-4 rounded" style="aspect-ratio: 16/9; border: none;" allow="autoplay; fullscreen; picture-in-picture; microphone; camera" allowfullscreen></iframe>
+    <video id="video" class="w-full mt-4 rounded" style="aspect-ratio: 16/9; display: none; background: #000;" controls autoplay playsinline crossorigin="anonymous"></video>
+    <button class="unmute-btn" id="unmute-btn" data-i18n="unmute" style="display: none;">🔊 Tap for sound</button>
   </div>
 </main>
 
@@ -308,24 +500,24 @@ header img {
 
 <!-- ========== SCRIPTS ========== -->
 <script>
-/* ========== EASTER: Falling eggs animation ========== */
-function createEasterEggs() {
-  const eggsContainer = document.getElementById("eggs-container");
-  const eggEmojis = ['🥚', '🐣', '🐰', '🌷', '🌸', '🌺', '🦋', '🐝'];
-  
-  for (let i = 0; i < 40; i++) {
-    let egg = document.createElement("div");
-    egg.classList.add("easter-egg");
-    egg.innerHTML = eggEmojis[Math.floor(Math.random() * eggEmojis.length)];
-    egg.style.left = Math.random() * 100 + "vw";
-    egg.style.animationDuration = 8 + Math.random() * 8 + "s";
-    egg.style.fontSize = (20 + Math.random() * 30) + "px";
-    egg.style.opacity = 0.6 + Math.random() * 0.4;
-    egg.style.animationDelay = Math.random() * 5 + "s";
-    eggsContainer.appendChild(egg);
+/* ========== CHRISTMAS: Falling snow & decorations ========== */
+function createSnow() {
+  const container = document.getElementById("flakes-container");
+  const items = ['❄️', '❄️', '❄️', '⭐', '🎄', '🎁', '🔔', '🦌', '⛄', '🍬'];
+
+  for (let i = 0; i < 45; i++) {
+    let flake = document.createElement("div");
+    flake.classList.add("xmas-flake");
+    flake.innerHTML = items[Math.floor(Math.random() * items.length)];
+    flake.style.left = Math.random() * 100 + "vw";
+    flake.style.animationDuration = 8 + Math.random() * 8 + "s";
+    flake.style.fontSize = (18 + Math.random() * 28) + "px";
+    flake.style.opacity = 0.6 + Math.random() * 0.4;
+    flake.style.animationDelay = Math.random() * 5 + "s";
+    container.appendChild(flake);
   }
 }
-createEasterEggs();
+createSnow();
 </script>
 
 <script>
@@ -335,18 +527,21 @@ createEasterEggs();
 
 // ========== STREAM CONFIGURATION ==========
 const STREAMS = {
-  LIVE: "https://unprayerful-attractively-shanna.ngrok-free.dev/live",
+  /* WebRTC live (WHEP endpoint of your media server, e.g. MediaMTX): https://YOUR-SERVER:8889/live/whep
+     While it still contains YOUR-SERVER (or if WebRTC keeps failing) the page uses LIVE_FALLBACK. */
+  LIVE: "https://YOUR-SERVER:8889/live/whep",
+  LIVE_FALLBACK: "https://unprayerful-attractively-shanna.ngrok-free.dev/live",
   CATCHUP: "https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8"
 };
 
-// ========== HbbTV EASTER EGG BUTTON FUNCTIONALITY ==========
+// ========== HbbTV GIFT BUTTON FUNCTIONALITY ==========
 window.addEventListener("DOMContentLoaded", () => {
   const player = document.getElementById("player");
   const redButton = document.getElementById("red-button");
   const overlay = document.getElementById("hbbtv-overlay");
   const options = document.querySelectorAll(".hbbtv-option");
 
-  // Easter egg button - open overlay
+  // Gift button - open overlay
   redButton.addEventListener("click", () => {
     overlay.classList.add("active");
   });
@@ -360,7 +555,7 @@ window.addEventListener("DOMContentLoaded", () => {
       switch (action) {
         case "live-tv":
           overlay.classList.remove("active");
-          player.src = STREAMS.LIVE;
+          loadStream(STREAMS.LIVE);
           break;
 
         case "local-news":
@@ -369,12 +564,12 @@ window.addEventListener("DOMContentLoaded", () => {
 
         case "catch-up":
           overlay.classList.remove("active");
-          player.src = STREAMS.CATCHUP;
+          loadStream(STREAMS.CATCHUP);
           break;
 
         case "settings":
           overlay.classList.remove("active");
-          alert("⚙️ Settings\n\nVideo Quality: Auto\nSubtitles: Off\nLanguage: English");
+          openSettings();
           break;
       }
     });
@@ -395,6 +590,358 @@ window.addEventListener("DOMContentLoaded", () => {
     }
   });
 });
+</script>
+
+<script>
+/* ========== TRANSLATIONS ========== */
+const I18N = {
+  en: {
+    title: "🎄 EuaShow Christmas Special Live 🎅",
+    menuTitle: "🎄 IHB TV Christmas Menu ⭐",
+    live: "📡 Live TV", news: "📰 Local News", catchup: "⏮️ Catch-Up TV", settings: "⚙️ Settings",
+    sTitle: "⚙️ Christmas Settings 🎄",
+    quality: "🎬 Video Quality", auto: "Auto", subs: "💬 Subtitles", lang: "🌍 Language",
+    snow: "❄️ Snow & Decorations", save: "🎁 Save", reset: "↺ Reset",
+    saved: "✅ Settings saved!", resetMsg: "Defaults restored - press Save to keep them.",
+    pageTitle: "EuaShow Special Live - Christmas Edition",
+    unmute: "🔊 Tap for sound"
+  },
+  el: {
+    title: "🎄 EuaShow Χριστουγεννιάτικο Special Live 🎅",
+    menuTitle: "🎄 Χριστουγεννιάτικο Μενού IHB TV ⭐",
+    live: "📡 Ζωντανή TV", news: "📰 Τοπικές Ειδήσεις", catchup: "⏮️ Επανάληψη TV", settings: "⚙️ Ρυθμίσεις",
+    sTitle: "⚙️ Χριστουγεννιάτικες Ρυθμίσεις 🎄",
+    quality: "🎬 Ποιότητα Βίντεο", auto: "Αυτόματη", subs: "💬 Υπότιτλοι", lang: "🌍 Γλώσσα",
+    snow: "❄️ Χιόνι & Διακοσμητικά", save: "🎁 Αποθήκευση", reset: "↺ Επαναφορά",
+    saved: "✅ Οι ρυθμίσεις αποθηκεύτηκαν!", resetMsg: "Επαναφέρθηκαν οι προεπιλογές - πατήστε Αποθήκευση.",
+    pageTitle: "EuaShow Special Live - Χριστουγεννιάτικη Έκδοση",
+    unmute: "🔊 Πατήστε για ήχο"
+  }
+};
+
+function t(key) {
+  const lang = (typeof settings !== "undefined" && I18N[settings.language]) ? settings.language : "en";
+  return I18N[lang][key] || I18N.en[key] || key;
+}
+
+function applyLanguage() {
+  document.querySelectorAll("[data-i18n]").forEach(el => { el.textContent = t(el.dataset.i18n); });
+  document.title = t("pageTitle");
+}
+
+/* ========== PLAYER (HLS video or iframe) ========== */
+const playerFrame = document.getElementById("player");
+const videoEl = document.getElementById("video");
+let hlsInstance = null;
+let currentStreamUrl = null;
+
+function isHlsUrl(u) { return /\.m3u8(\?|#|$)/i.test(u); }
+
+function withParams(url) {
+  try {
+    const u = new URL(url);
+    u.searchParams.set("quality", settings.quality);
+    u.searchParams.set("subtitles", settings.subtitles ? "on" : "off");
+    u.searchParams.set("lang", settings.language);
+    return u.toString();
+  } catch (e) { return url; }
+}
+
+function destroyHls() {
+  if (hlsInstance) { hlsInstance.destroy(); hlsInstance = null; }
+}
+
+/* ========== AUDIO / UNMUTE ========== */
+const unmuteBtn = document.getElementById("unmute-btn");
+let soundAllowed = !!(navigator.userActivation && navigator.userActivation.hasBeenActive);
+
+function updateUnmuteBtn() {
+  unmuteBtn.style.display = (videoEl.style.display === "block" && videoEl.muted) ? "block" : "none";
+}
+
+function enableSound() {
+  soundAllowed = true;
+  if (videoEl.style.display === "block") {
+    videoEl.muted = false;
+    videoEl.volume = 1;
+    videoEl.play().catch(() => {});
+  }
+  updateUnmuteBtn();
+}
+
+/* Try to play with sound; if the browser blocks it, play muted and show the "Tap for sound" button */
+function playWithSound() {
+  videoEl.muted = !soundAllowed;
+  videoEl.play().then(updateUnmuteBtn).catch(() => {
+    videoEl.muted = true;
+    videoEl.play().catch(() => {});
+    updateUnmuteBtn();
+  });
+}
+
+unmuteBtn.addEventListener("click", enableSound);
+videoEl.addEventListener("volumechange", updateUnmuteBtn);
+videoEl.addEventListener("loadedmetadata", playWithSound);
+/* the first click, tap or remote-control key press anywhere unlocks sound */
+["pointerdown", "touchstart", "keydown"].forEach(ev =>
+  document.addEventListener(ev, () => { if (!soundAllowed) enableSound(); }));
+
+/* ========== WEBRTC (WHEP) PLAYER ========== */
+/* Add a TURN server here if viewers sit behind strict firewalls / mobile networks:
+   { urls: "turns:turn.example.com:443?transport=tcp", username: "user", credential: "pass" } */
+const ICE_SERVERS = [{ urls: "stun:stun.l.google.com:19302" }];
+
+/* Optional: separate WHEP paths per quality (publish e.g. live_720 from your encoder). Empty = use the main URL. */
+const WEBRTC_QUALITY_URLS = { "1080p": "", "720p": "", "480p": "" };
+
+const WHEP_RETRIES = 3;
+let whepPc = null, whepTimer = null, whepTries = 0, whepLastUrl = null;
+
+function isWhepUrl(u) { return /\/whep(\?|#|$)/i.test(u || ""); }
+
+function whepUrlFor(url) {
+  return (settings.quality !== "auto" && WEBRTC_QUALITY_URLS[settings.quality]) || url;
+}
+
+function stopWebrtc() {
+  clearTimeout(whepTimer);
+  if (whepPc) {
+    whepPc.onconnectionstatechange = null;
+    whepPc.ontrack = null;
+    whepPc.close();
+    whepPc = null;
+  }
+  if (videoEl.srcObject) videoEl.srcObject = null;
+}
+
+function waitForIce(pc) {
+  return new Promise(resolve => {
+    if (pc.iceGatheringState === "complete") return resolve();
+    const done = () => { pc.removeEventListener("icegatheringstatechange", check); resolve(); };
+    const check = () => { if (pc.iceGatheringState === "complete") done(); };
+    pc.addEventListener("icegatheringstatechange", check);
+    setTimeout(done, 2000);
+  });
+}
+
+function retryWebrtc(orig) {
+  if (currentStreamUrl !== orig) return;
+  stopWebrtc();
+  whepTries++;
+  if (whepTries > WHEP_RETRIES) {
+    whepTries = 0;
+    console.warn("WebRTC failed, using fallback stream");
+    if (STREAMS.LIVE_FALLBACK) loadStream(STREAMS.LIVE_FALLBACK);
+    return;
+  }
+  whepTimer = setTimeout(() => startWebrtc(orig), 2000);
+}
+
+async function startWebrtc(orig) {
+  stopWebrtc();
+  const url = whepUrlFor(orig);
+  whepLastUrl = url;
+  playerFrame.style.display = "none";
+  playerFrame.removeAttribute("src");
+  videoEl.style.display = "block";
+  videoEl.muted = !soundAllowed;
+  updateUnmuteBtn();
+  try {
+    const pc = new RTCPeerConnection({ iceServers: ICE_SERVERS });
+    whepPc = pc;
+    pc.addTransceiver("video", { direction: "recvonly" });
+    pc.addTransceiver("audio", { direction: "recvonly" });
+    pc.ontrack = e => {
+      if (videoEl.srcObject !== e.streams[0]) {
+        videoEl.srcObject = e.streams[0];
+        playWithSound();
+      }
+    };
+    pc.onconnectionstatechange = () => {
+      if (whepPc === pc && (pc.connectionState === "failed" || pc.connectionState === "closed")) retryWebrtc(orig);
+    };
+    await pc.setLocalDescription(await pc.createOffer());
+    await waitForIce(pc);
+    const res = await fetch(url, {
+      method: "POST",
+      headers: { "Content-Type": "application/sdp" },
+      body: pc.localDescription.sdp
+    });
+    if (!res.ok) throw new Error("WHEP responded " + res.status);
+    await pc.setRemoteDescription({ type: "answer", sdp: await res.text() });
+    whepTries = 0;
+  } catch (err) {
+    console.warn("WebRTC start error:", err);
+    retryWebrtc(orig);
+  }
+}
+
+function loadStream(url) {
+  currentStreamUrl = url;
+  stopWebrtc();
+  destroyHls();
+  if (isWhepUrl(url)) {
+    if (url.includes("YOUR-SERVER")) { /* not configured yet */
+      if (STREAMS.LIVE_FALLBACK) loadStream(STREAMS.LIVE_FALLBACK);
+      return;
+    }
+    whepTries = 0;
+    startWebrtc(url);
+    return;
+  }
+  if (isHlsUrl(url)) {
+    playerFrame.style.display = "none";
+    playerFrame.removeAttribute("src");
+    videoEl.style.display = "block";
+    if (window.Hls && Hls.isSupported()) {
+      hlsInstance = new Hls();
+      hlsInstance.loadSource(url);
+      hlsInstance.attachMedia(videoEl);
+      hlsInstance.on(Hls.Events.MANIFEST_PARSED, applyPlayerSettings);
+      hlsInstance.on(Hls.Events.SUBTITLE_TRACKS_UPDATED, applySubtitles);
+    } else {
+      videoEl.src = url; /* Safari / native HLS */
+    }
+  } else {
+    videoEl.pause();
+    videoEl.removeAttribute("src");
+    videoEl.style.display = "none";
+    updateUnmuteBtn();
+    playerFrame.style.display = "";
+    playerFrame.src = withParams(url);
+  }
+}
+
+function applyQuality() {
+  if (!hlsInstance) return;
+  if (settings.quality === "auto") { hlsInstance.currentLevel = -1; return; }
+  const target = parseInt(settings.quality, 10);
+  let best = -1, diff = Infinity;
+  hlsInstance.levels.forEach((lv, i) => {
+    const d = Math.abs((lv.height || 0) - target);
+    if (d < diff) { diff = d; best = i; }
+  });
+  if (best >= 0) hlsInstance.currentLevel = best;
+}
+
+function applySubtitles() {
+  if (hlsInstance && hlsInstance.subtitleTracks && hlsInstance.subtitleTracks.length) {
+    let idx = hlsInstance.subtitleTracks.findIndex(tr => (tr.lang || "").toLowerCase().startsWith(settings.language));
+    if (idx < 0) idx = 0;
+    hlsInstance.subtitleDisplay = settings.subtitles;
+    hlsInstance.subtitleTrack = settings.subtitles ? idx : -1;
+  }
+  const tracks = videoEl.textTracks;
+  let chosen = -1;
+  for (let i = 0; i < tracks.length; i++) {
+    if (chosen < 0 && (tracks[i].language || "").toLowerCase().startsWith(settings.language)) chosen = i;
+  }
+  for (let i = 0; i < tracks.length; i++) {
+    if (tracks[i].kind === "subtitles" || tracks[i].kind === "captions") {
+      tracks[i].mode = (settings.subtitles && (chosen < 0 || i === chosen)) ? "showing" : "disabled";
+    }
+  }
+}
+
+function applyPlayerSettings() {
+  if (isWhepUrl(currentStreamUrl)) {
+    /* WebRTC has no adaptive bitrate: only restart if the quality maps to a different stream path */
+    if (whepUrlFor(currentStreamUrl) !== whepLastUrl) { whepTries = 0; startWebrtc(currentStreamUrl); }
+    return;
+  }
+  if (hlsInstance || videoEl.style.display === "block") {
+    applyQuality();
+    applySubtitles();
+  } else if (currentStreamUrl) {
+    /* iframe stream: tell the page and reload it with the settings as URL parameters */
+    try {
+      playerFrame.contentWindow.postMessage({ type: "euashow-settings", settings: settings }, "*");
+    } catch (e) {}
+    playerFrame.src = withParams(currentStreamUrl);
+  }
+}
+
+/* ========== SETTINGS POPUP LOGIC ========== */
+const DEFAULT_SETTINGS = { quality: "auto", subtitles: false, language: "en", snow: true };
+let settings = Object.assign({}, DEFAULT_SETTINGS);
+
+try {
+  const saved = JSON.parse(localStorage.getItem("euashow-settings") || "null");
+  if (saved) settings = Object.assign({}, DEFAULT_SETTINGS, saved);
+} catch (e) { /* storage unavailable (e.g. some TV browsers) */ }
+
+const settingsOverlay = document.getElementById("settings-overlay");
+const setQuality = document.getElementById("set-quality");
+const setLanguage = document.getElementById("set-language");
+const setSubtitles = document.getElementById("set-subtitles");
+const setSnow = document.getElementById("set-snow");
+const savedMsg = document.getElementById("settings-saved");
+
+function setSwitch(el, on) {
+  el.classList.toggle("on", on);
+  el.setAttribute("aria-checked", on ? "true" : "false");
+}
+
+function fillForm() {
+  setQuality.value = settings.quality;
+  setLanguage.value = settings.language;
+  setSwitch(setSubtitles, settings.subtitles);
+  setSwitch(setSnow, settings.snow);
+}
+
+function applySettings() {
+  document.getElementById("flakes-container").style.display = settings.snow ? "" : "none";
+  document.querySelector(".xmas-santa").style.display = settings.snow ? "" : "none";
+  document.querySelector(".xmas-tree").style.display = settings.snow ? "" : "none";
+  document.documentElement.lang = settings.language;
+  applyLanguage();
+}
+
+function openSettings() {
+  fillForm();
+  savedMsg.textContent = "";
+  settingsOverlay.classList.add("active");
+  document.getElementById("settings-save").focus();
+}
+
+function closeSettings() {
+  settingsOverlay.classList.remove("active");
+}
+
+[setSubtitles, setSnow].forEach(sw => {
+  const toggle = () => setSwitch(sw, !sw.classList.contains("on"));
+  sw.addEventListener("click", toggle);
+  sw.addEventListener("keydown", e => {
+    if (e.key === "Enter" || e.key === " ") { e.preventDefault(); toggle(); }
+  });
+});
+
+document.getElementById("settings-save").addEventListener("click", () => {
+  settings = {
+    quality: setQuality.value,
+    subtitles: setSubtitles.classList.contains("on"),
+    language: setLanguage.value,
+    snow: setSnow.classList.contains("on")
+  };
+  try { localStorage.setItem("euashow-settings", JSON.stringify(settings)); } catch (e) {}
+  applySettings();
+  applyPlayerSettings();
+  savedMsg.textContent = t("saved");
+  setTimeout(closeSettings, 700);
+});
+
+document.getElementById("settings-reset").addEventListener("click", () => {
+  settings = Object.assign({}, DEFAULT_SETTINGS);
+  fillForm();
+  savedMsg.textContent = t("resetMsg");
+});
+
+document.getElementById("settings-close").addEventListener("click", closeSettings);
+settingsOverlay.addEventListener("click", e => { if (e.target === settingsOverlay) closeSettings(); });
+document.addEventListener("keydown", e => { if (e.key === "Escape") closeSettings(); });
+
+applySettings();
+loadStream(STREAMS.LIVE);
 </script>
 
 </body>
